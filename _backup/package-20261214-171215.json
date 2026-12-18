@@ -1,0 +1,13 @@
+{
+  "name": "campusdesk",
+  "version": "1.0.0",
+  "description": "StudyBoard + Expense Tracker: HTML/CSS/JS frontend, Node REST API, SQLite database",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --no-warnings server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT"
+}

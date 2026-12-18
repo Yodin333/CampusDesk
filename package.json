@@ -1,0 +1,17 @@
+{
+  "name": "campusdesk",
+  "version": "2.0.0",
+  "description": "CampusDesk — tasks, notes, and personal finance in one calm workspace.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "dev": "node --no-warnings --watch server.js",
+    "test": "node --no-warnings --test",
+    "backup": "node --no-warnings scripts/backup.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT"
+}

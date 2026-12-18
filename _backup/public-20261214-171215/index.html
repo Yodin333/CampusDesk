@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusDesk</title>
+  <meta name="description" content="Plan your study tasks and track your student expenses in one place.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <!-- Apply the saved theme BEFORE the page paints, so it never flashes the wrong colours -->
+  <script>
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.dataset.theme = saved;
+    } catch (e) { /* storage blocked: fall back to the system theme */ }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#dashboard" aria-label="CampusDesk home">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="var(--accent)"/>
+          <path d="M9 17l5 5 9-11" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>CampusDesk</span>
+      </a>
+
+      <nav class="tabs" aria-label="Main">
+        <a href="#dashboard" data-view="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4v9zm0 7h6v-5H4v5zm10 0h6v-9h-6v9zm0-16v5h6V4h-6z"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#study" data-view="study">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2l-3.5-3.5L4 14.1l5 5 11-11-1.4-1.4z"/></svg>
+          <span>Study</span>
+        </a>
+        <a href="#expenses" data-view="expenses">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3V6zm2 2v8h14V8H5zm7 1a3 3 0 110 6 3 3 0 010-6z"/></svg>
+          <span>Expenses</span>
+        </a>
+      </nav>
+
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 100 18c4.97 0 9-4.03 9-9 0-.46-.04-.92-.1-1.36A5.4 5.4 0 0116.36 4.1 9.2 9.2 0 0012 3z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== DASHBOARD ===================== -->
+    <section id="view-dashboard" class="view" aria-labelledby="dash-title" hidden>
+      <div class="view-head">
+        <h1 id="dash-title" tabindex="-1">Dashboard</h1>
+        <p class="sub" id="dash-greeting"></p>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="grid-2">
+        <article class="card">
+          <h2>Spending by category <small id="dash-month"></small></h2>
+          <div id="category-chart"></div>
+        </article>
+
+        <article class="card">
+          <h2>Last 6 months</h2>
+          <div id="month-chart" class="month-chart"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Coming up</h2>
+          <a class="link" href="#study">All tasks</a>
+        </div>
+        <ul id="upcoming" class="list compact"></ul>
+        <p id="upcoming-empty" class="empty" hidden>Nothing due. Add a task in Study to see it here.</p>
+      </article>
+    </section>
+
+    <!-- ===================== STUDY BOARD ===================== -->
+    <section id="view-study" class="view" aria-labelledby="study-title" hidden>
+      <div class="view-head">
+        <h1 id="study-title" tabindex="-1">StudyBoard</h1>
+        <p class="sub">Assignments, revision and deadlines in one list.</p>
+      </div>
+
+      <div class="layout">
+        <form id="task-form" class="card form" autocomplete="off">
+          <h2 id="task-form-title">Add a task</h2>
+
+          <div class="field">
+            <label for="task-title">What do you need to do?</label>
+            <input id="task-title" name="title" type="text" maxlength="120" required placeholder="e.g. Finish DBMS assignment">
+          </div>
+
+          <div class="field">
+            <label for="task-subject">Subject</label>
+            <input id="task-subject" name="subject" type="text" maxlength="40" list="subject-options" placeholder="e.g. Programming">
+            <datalist id="subject-options"></datalist>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="task-priority">Priority</label>
+              <select id="task-priority" name="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="task-due">Due date</label>
+              <input id="task-due" name="due_date" type="date">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="task-repeat">Repeat</label>
+            <select id="task-repeat" name="repeat">
+              <option value="none" selected>Does not repeat</option>
+              <option value="daily">Every day (unticks itself each new day)</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit" id="task-submit">Add task</button>
+            <button class="btn" type="button" id="task-cancel" hidden>Cancel</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="toolbar">
+            <div class="field inline">
+              <label for="task-filter-status">Show</label>
+              <select id="task-filter-status">
+                <option value="all">All tasks</option>
+                <option value="open">To do</option>
+                <option value="done">Completed</option>
+              </select>
+            </div>
+            <div class="field inline">
+              <label for="task-filter-subject">Subject</label>
+              <select id="task-filter-subject"><option value="">All subjects</option></select>
+            </div>
+            <p class="count" id="task-count" aria-live="polite"></p>
+          </div>
+
+          <ul id="task-list" class="list"></ul>
+          <p id="task-empty" class="empty card" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPENSES ===================== -->
+    <section id="view-expenses" class="view" aria-labelledby="exp-title" hidden>
+      <div class="view-head">
+        <h1 id="exp-title" tabindex="-1">Expense Tracker</h1>
+        <p class="sub">Know where your pocket money goes.</p>
+      </div>
+
+      <div class="layout">
+        <form id="expense-form" class="card form" autocomplete="off">
+          <h2 id="expense-form-title">Add an expense</h2>
+
+          <div class="field">
+            <label for="exp-title-input">What did you buy?</label>
+            <input id="exp-title-input" name="title" type="text" maxlength="120" required placeholder="e.g. Momo with friends">
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="exp-amount">Amount (Rs)</label>
+              <input id="exp-amount" name="amount" type="number" inputmode="decimal" min="0.01" step="0.01" required placeholder="0.00">
+            </div>
+            <div class="field">
+              <label for="exp-category">Category</label>
+              <select id="exp-category" name="category"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="exp-date">Date</label>
+            <input id="exp-date" name="spent_on" type="date" required>
+          </div>
+
+          <div class="field">
+            <label for="exp-note">Note <span class="optional">(optional)</span></label>
+            <input id="exp-note" name="note" type="text" maxlength="200">
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit" id="expense-submit">Add expense</button>
+            <button class="btn" type="button" id="expense-cancel" hidden>Cancel</button>
+          </div>
+        </form>
+
+        <div class="stack">
+          <div class="toolbar">
+            <div class="field inline">
+              <label for="exp-filter-month">Month</label>
+              <input id="exp-filter-month" type="month">
+            </div>
+            <div class="field inline">
+              <label for="exp-filter-category">Category</label>
+              <select id="exp-filter-category"><option value="">All categories</option></select>
+            </div>
+            <p class="count" id="expense-total" aria-live="polite"></p>
+          </div>
+
+          <ul id="expense-list" class="list"></ul>
+          <p id="expense-empty" class="empty card" hidden></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Messages ("Task added", "Deleted - Undo"). aria-live lets screen readers announce them. -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

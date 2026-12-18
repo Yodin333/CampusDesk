@@ -1,0 +1,17 @@
+{
+  "name": "CampusDesk",
+  "short_name": "CampusDesk",
+  "description": "A calm home for your tasks, notes and money.",
+  "start_url": "/#/dashboard",
+  "display": "standalone",
+  "background_color": "#f5f5f2",
+  "theme_color": "#0f5c4e",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
